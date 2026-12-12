@@ -40,7 +40,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
   flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .region-btn {
@@ -58,6 +58,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
 .region-btn[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
 
 .region-btn:focus-visible,
+.filter-btn:focus-visible,
 .card-btn:focus-visible,
 .card a:focus-visible {
   outline: 3px solid var(--accent-text);
@@ -153,6 +154,58 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
 .pin.active { background: var(--primary-dark); box-shadow: 0 0 0 4px var(--primary-border); }
 
 .popup-title { font-weight: 700; color: var(--accent-text); }
+
+.filters {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  border: 2px solid var(--primary-border);
+  background: var(--card-bg);
+  color: var(--accent-text);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn:hover { background: var(--primary-light); }
+.filter-btn[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.kind {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--accent-text);
+  border: 1px solid var(--primary-border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.indoor-badge {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
 
 @media (max-width: 760px) {
   .layout { grid-template-columns: 1fr; }
