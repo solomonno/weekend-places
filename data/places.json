@@ -3,6 +3,7 @@
     "서울",
     "부산",
     "강릉",
+    "대구",
     "제주"
   ],
   "places": [
@@ -140,6 +141,60 @@
       "source": "https://visitgangneung.net",
       "lat": 37.691358,
       "lng": 129.033317
+    },
+    {
+      "region": "대구",
+      "name": "대구 근대골목",
+      "desc": "계산성당·청라언덕이 이어진 근대 역사 도보 코스",
+      "kind": "골목",
+      "source": "https://www.jung.daegu.kr/new/culture/pages/main/",
+      "lat": 35.867,
+      "lng": 128.5878
+    },
+    {
+      "region": "대구",
+      "name": "팔공산",
+      "desc": "동화사와 갓바위를 품은 대구의 진산",
+      "kind": "산",
+      "source": "https://www.knps.or.kr",
+      "lat": 35.9928,
+      "lng": 128.6797
+    },
+    {
+      "region": "대구",
+      "name": "수성못",
+      "desc": "수변 산책로와 야경이 어우러진 도심 속 호수",
+      "kind": "호수",
+      "source": "https://www.suseong.kr/tour/index.do",
+      "lat": 35.8347,
+      "lng": 128.6155
+    },
+    {
+      "region": "대구",
+      "name": "앞산전망대",
+      "desc": "케이블카로 올라 대구 시내를 내려다보는 전망대",
+      "kind": "전망대",
+      "source": "https://www.apsan-cablecar.co.kr/",
+      "lat": 35.8324,
+      "lng": 128.5839
+    },
+    {
+      "region": "대구",
+      "name": "국립대구박물관",
+      "desc": "영남 지역의 역사와 문화를 담은 박물관",
+      "kind": "박물관",
+      "source": "https://daegu.museum.go.kr/",
+      "lat": 35.8456,
+      "lng": 128.6383
+    },
+    {
+      "region": "대구",
+      "name": "이월드",
+      "desc": "83타워가 있는 대구 대표 놀이공원",
+      "kind": "테마파크",
+      "source": "https://www.eworld.kr/",
+      "lat": 35.8524,
+      "lng": 128.5681
     }
   ]
 }
