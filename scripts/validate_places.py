@@ -84,6 +84,22 @@ def main() -> int:
             if err:
                 errors.append(f"[{label}] 로컬 image 확인 실패 ({image}): {err}")
 
+        restaurants = place.get("restaurants")
+        if not isinstance(restaurants, list) or len(restaurants) == 0:
+            errors.append(f"[{label}] 'restaurants'가 1개 이상의 목록이 아님")
+        else:
+            for r_idx, item in enumerate(restaurants):
+                if not isinstance(item, dict):
+                    errors.append(f"[{label}] restaurants[{r_idx}] 형식이 올바르지 않음")
+                    continue
+                for r_field in ("name", "menu"):
+                    r_val = item.get(r_field)
+                    if not isinstance(r_val, str) or not r_val.strip():
+                        errors.append(f"[{label}] restaurants[{r_idx}].{r_field}가 비어 있음")
+                r_url = item.get("url")
+                if not isinstance(r_url, str) or not r_url.startswith("https://"):
+                    errors.append(f"[{label}] restaurants[{r_idx}].url이 https:// 주소가 아님")
+
     if errors:
         print(f"검사 실패 ({len(errors)}건):")
         for err in errors:

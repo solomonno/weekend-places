@@ -42,6 +42,50 @@ function isSafeImageSrc(src) {
   }
 }
 
+function buildNearbyFoodUrl(place) {
+  return `https://map.naver.com/p/search/${encodeURIComponent(`${place.region} ${place.name} 맛집`)}`;
+}
+
+function makeRestaurantsBox(place) {
+  if (!Array.isArray(place.restaurants) || place.restaurants.length === 0) return null;
+
+  const box = document.createElement("div");
+  box.className = "restaurants";
+
+  const heading = document.createElement("div");
+  heading.className = "restaurants-title";
+  heading.textContent = "근처 추천 맛집";
+
+  const list = document.createElement("ul");
+  list.className = "restaurant-list";
+
+  place.restaurants.forEach((item) => {
+    const li = document.createElement("li");
+    const wrapper = isSafeUrl(item.url) ? document.createElement("a") : document.createElement("span");
+    wrapper.className = "restaurant-link";
+    if (wrapper.tagName === "A") {
+      wrapper.href = item.url;
+      wrapper.target = "_blank";
+      wrapper.rel = "noopener noreferrer";
+    }
+
+    const rName = document.createElement("span");
+    rName.className = "restaurant-name";
+    rName.textContent = item.name;
+
+    const rMenu = document.createElement("span");
+    rMenu.className = "restaurant-menu";
+    rMenu.textContent = item.menu;
+
+    wrapper.append(rName, rMenu);
+    li.append(wrapper);
+    list.append(li);
+  });
+
+  box.append(heading, list);
+  return box;
+}
+
 function hasValidCoords(p) {
   return (
     Number.isFinite(p.lat) && Number.isFinite(p.lng) &&
@@ -130,7 +174,18 @@ function makeCard(place, id) {
     actions.append(link);
   }
 
-  body.append(badges, title, desc, actions);
+  const moreFood = document.createElement("a");
+  moreFood.className = "more-food-link";
+  moreFood.href = buildNearbyFoodUrl(place);
+  moreFood.target = "_blank";
+  moreFood.rel = "noopener noreferrer";
+  moreFood.textContent = "근처 맛집 더 보기";
+  actions.append(moreFood);
+
+  body.append(badges, title, desc);
+  const foodBox = makeRestaurantsBox(place);
+  if (foodBox) body.append(foodBox);
+  body.append(actions);
   card.append(img, body);
   return card;
 }
@@ -153,6 +208,29 @@ function makeMarker(place, id) {
   const kind = document.createElement("div");
   kind.textContent = place.kind;
   box.append(name, kind);
+
+  if (Array.isArray(place.restaurants) && place.restaurants.length > 0) {
+    const foodBox = document.createElement("div");
+    foodBox.className = "popup-food";
+
+    const foodTitle = document.createElement("div");
+    foodTitle.className = "popup-food-title";
+    foodTitle.textContent = "근처 맛집";
+    foodBox.append(foodTitle);
+
+    place.restaurants.forEach((item) => {
+      if (isSafeUrl(item.url)) {
+        const a = document.createElement("a");
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = `${item.name} (${item.menu})`;
+        foodBox.append(a);
+      }
+    });
+    box.append(foodBox);
+  }
+
   marker.bindPopup(box);
 
   marker.on("click", () => setActive(id, { scrollCard: true }));
