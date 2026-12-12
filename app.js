@@ -12,6 +12,7 @@ const REGION_VIEW = {
   제주: { center: [33.4996, 126.5312], zoom: 9 },
 };
 const KOREA_VIEW = { center: [36.3, 127.8], zoom: 7 };
+const FALLBACK_IMAGE = "assets/placeholder.svg";
 
 let data = { regions: [], places: [] };
 let map = null;
@@ -26,6 +27,16 @@ function isSafeUrl(url) {
   try {
     const u = new URL(url);
     return u.protocol === "https:" || u.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+function isSafeImageSrc(src) {
+  if (typeof src !== "string") return false;
+  if (/^assets\/[a-zA-Z0-9._-]+\.(svg|png|jpg|jpeg|webp)$/i.test(src)) return true;
+  try {
+    return new URL(src).protocol === "https:";
   } catch {
     return false;
   }
@@ -59,6 +70,22 @@ function setActive(id, { scrollCard = false, openPopup = false } = {}) {
 function makeCard(place, id) {
   const card = document.createElement("article");
   card.className = "card";
+
+  const img = document.createElement("img");
+  img.className = "card-img";
+  img.src = isSafeImageSrc(place.image) ? place.image : FALLBACK_IMAGE;
+  img.alt = `${place.name} 사진`;
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.addEventListener("error", () => {
+    if (!img.dataset.fallback) {
+      img.dataset.fallback = "1";
+      img.src = FALLBACK_IMAGE;
+    }
+  });
+
+  const body = document.createElement("div");
+  body.className = "card-body";
 
   const badges = document.createElement("div");
   badges.className = "badges";
@@ -103,7 +130,8 @@ function makeCard(place, id) {
     actions.append(link);
   }
 
-  card.append(badges, title, desc, actions);
+  body.append(badges, title, desc, actions);
+  card.append(img, body);
   return card;
 }
 

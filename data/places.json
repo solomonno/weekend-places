@@ -16,7 +16,7 @@
       "lat": 37.578611,
       "lng": 126.977222,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg/960px-%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg"
     },
     {
       "region": "서울",
@@ -27,7 +27,7 @@
       "lat": 37.579444,
       "lng": 126.991667,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/%EC%B0%BD%EB%8D%95%EA%B6%81_%EC%A0%84%EA%B2%BD_%282012%29.jpg/960px-%EC%B0%BD%EB%8D%95%EA%B6%81_%EC%A0%84%EA%B2%BD_%282012%29.jpg"
     },
     {
       "region": "서울",
@@ -38,7 +38,7 @@
       "lat": 37.52393,
       "lng": 126.980493,
       "indoor": true,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/National_Museum_of_Korea%2C_Seoul_%282%29_%2840236586235%29.jpg/960px-National_Museum_of_Korea%2C_Seoul_%282%29_%2840236586235%29.jpg"
     },
     {
       "region": "서울",
@@ -49,7 +49,7 @@
       "lat": 37.551216,
       "lng": 126.988276,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Seoul_Aerial_Shot_13.jpg/960px-Seoul_Aerial_Shot_13.jpg"
     },
     {
       "region": "서울",
@@ -60,7 +60,7 @@
       "lat": 37.6589,
       "lng": 126.9781,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Insoo_peak.jpg/960px-Insoo_peak.jpg"
     },
     {
       "region": "부산",
@@ -71,7 +71,7 @@
       "lat": 35.158552,
       "lng": 129.160539,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Haeundae_Beach_in_Busan.jpg/960px-Haeundae_Beach_in_Busan.jpg"
     },
     {
       "region": "부산",
@@ -82,7 +82,7 @@
       "lat": 35.154167,
       "lng": 129.120556,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Gwangalli_Beach_and_bridge.jpg/960px-Gwangalli_Beach_and_bridge.jpg"
     },
     {
       "region": "부산",
@@ -93,7 +93,7 @@
       "lat": 35.0975,
       "lng": 129.009167,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Gamcheon_Colored_Houses%2C_Busan%2C_Korea.jpg/960px-Gamcheon_Colored_Houses%2C_Busan%2C_Korea.jpg"
     },
     {
       "region": "부산",
@@ -104,7 +104,7 @@
       "lat": 35.05361,
       "lng": 129.08583,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Korea-Busan-Taejongdae-03.jpg/960px-Korea-Busan-Taejongdae-03.jpg"
     },
     {
       "region": "부산",
@@ -115,7 +115,7 @@
       "lat": 35.078566,
       "lng": 129.08025,
       "indoor": true,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Aquarium_exhibit_at_the_National_Maritime_Museum_of_Korea%2C_Busan.jpg/960px-Aquarium_exhibit_at_the_National_Maritime_Museum_of_Korea%2C_Busan.jpg"
     },
     {
       "region": "강릉",
@@ -126,7 +126,7 @@
       "lat": 37.79815,
       "lng": 128.89132,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Gyeongpodae_Pavilion_Gangneung.JPG/960px-Gyeongpodae_Pavilion_Gangneung.JPG"
     },
     {
       "region": "강릉",
@@ -137,7 +137,7 @@
       "lat": 37.805278,
       "lng": 128.908889,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/%EA%B2%BD%ED%8F%AC%ED%95%B4%EB%B3%80.jpg/960px-%EA%B2%BD%ED%8F%AC%ED%95%B4%EB%B3%80.jpg"
     },
     {
       "region": "강릉",
@@ -148,7 +148,7 @@
       "lat": 37.77883,
       "lng": 128.88081,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Ojukheon_sarangchae.jpg/960px-Ojukheon_sarangchae.jpg"
     },
     {
       "region": "강릉",
@@ -159,7 +159,7 @@
       "lat": 37.772756,
       "lng": 128.947906,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/%EC%95%88%EB%AA%A9%ED%95%B4%EB%B3%80%2C_AM_%EB%A3%A8%ED%94%84%ED%83%91%EC%97%90%EC%84%9C_%EB%B3%B8_%ED%92%8D%EA%B2%BD.jpg"
     },
     {
       "region": "강릉",
@@ -170,7 +170,7 @@
       "lat": 37.691358,
       "lng": 129.033317,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Korail_Class_9000_Jeongdongjin.jpg/960px-Korail_Class_9000_Jeongdongjin.jpg"
     },
     {
       "region": "대구",
@@ -181,7 +181,7 @@
       "lat": 35.867,
       "lng": 128.5878,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/%EA%B3%84%EC%82%B0%EC%84%B1%EB%8B%B9.jpg/960px-%EA%B3%84%EC%82%B0%EC%84%B1%EB%8B%B9.jpg"
     },
     {
       "region": "대구",
@@ -192,7 +192,7 @@
       "lat": 35.9928,
       "lng": 128.6797,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/%ED%8C%94%EA%B3%B5%EC%82%B0_%EA%B4%80%EB%B4%89_%EA%B2%BD%EC%B9%98%28%EA%B2%BD%EC%82%B0%EC%8B%9C_%EB%B0%A9%ED%96%A5%29.jpg/960px-%ED%8C%94%EA%B3%B5%EC%82%B0_%EA%B4%80%EB%B4%89_%EA%B2%BD%EC%B9%98%28%EA%B2%BD%EC%82%B0%EC%8B%9C_%EB%B0%A9%ED%96%A5%29.jpg"
     },
     {
       "region": "대구",
@@ -203,7 +203,7 @@
       "lat": 35.8347,
       "lng": 128.6155,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Suseonglakeducks.JPG/960px-Suseonglakeducks.JPG"
     },
     {
       "region": "대구",
@@ -214,7 +214,7 @@
       "lat": 35.8324,
       "lng": 128.5839,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Daegupanorama4.jpg/960px-Daegupanorama4.jpg"
     },
     {
       "region": "대구",
@@ -225,7 +225,7 @@
       "lat": 35.8456,
       "lng": 128.6383,
       "indoor": true,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Daegu_National_Museum.jpg/960px-Daegu_National_Museum.jpg"
     },
     {
       "region": "대구",
@@ -236,7 +236,7 @@
       "lat": 35.8524,
       "lng": 128.5681,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/E_WORLD_in_Daegu_on_April_5th_2013.jpg/960px-E_WORLD_in_Daegu_on_April_5th_2013.jpg"
     },
     {
       "region": "제주",
@@ -247,7 +247,7 @@
       "lat": 33.458056,
       "lng": 126.9425,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/%EC%84%B1%EC%82%B0%EC%9D%BC%EC%B6%9C%EB%B4%89_%EC%B2%9C%EC%97%B0%EB%B3%B4%ED%98%B8%EA%B5%AC%EC%97%AD_2019%EB%85%84_%EC%B4%AC%EC%98%81%28%EC%B6%9C%EC%B2%98_%EB%AC%B8%ED%99%94%EC%9E%AC%EC%B2%AD_%EB%8C%80%EB%B3%80%EC%9D%B8%EC%8B%A4%29.jpg/960px-%EC%84%B1%EC%82%B0%EC%9D%BC%EC%B6%9C%EB%B4%89_%EC%B2%9C%EC%97%B0%EB%B3%B4%ED%98%B8%EA%B5%AC%EC%97%AD_2019%EB%85%84_%EC%B4%AC%EC%98%81%28%EC%B6%9C%EC%B2%98_%EB%AC%B8%ED%99%94%EC%9E%AC%EC%B2%AD_%EB%8C%80%EB%B3%80%EC%9D%B8%EC%8B%A4%29.jpg"
     },
     {
       "region": "제주",
@@ -258,7 +258,7 @@
       "lat": 33.36167,
       "lng": 126.52917,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/KOCIS_Halla_Mountain_in_Jeju-do_%286387785543%29.jpg/960px-KOCIS_Halla_Mountain_in_Jeju-do_%286387785543%29.jpg"
     },
     {
       "region": "제주",
@@ -269,7 +269,7 @@
       "lat": 33.5287,
       "lng": 126.7719,
       "indoor": true,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/%EB%A7%8C%EC%9E%A5%EA%B5%B4_%2824%29.jpg/960px-%EB%A7%8C%EC%9E%A5%EA%B5%B4_%2824%29.jpg"
     },
     {
       "region": "제주",
@@ -280,7 +280,7 @@
       "lat": 33.5042,
       "lng": 126.9536,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Red_algal_nodule_beach.JPG/960px-Red_algal_nodule_beach.JPG"
     },
     {
       "region": "제주",
@@ -291,7 +291,7 @@
       "lat": 33.3941,
       "lng": 126.2396,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Hyeopjae.jpg/960px-Hyeopjae.jpg"
     },
     {
       "region": "제주",
@@ -302,7 +302,7 @@
       "lat": 33.4243,
       "lng": 126.9295,
       "indoor": false,
-      "image": "assets/placeholder.svg"
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c7/%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%84%AD%EC%A7%80%EC%BD%94%EC%A7%80.jpeg"
     }
   ]
 }
