@@ -1,4 +1,5 @@
 const regionsEl = document.getElementById("regions");
+const indoorToggleEl = document.getElementById("indoor-toggle");
 const cardsEl = document.getElementById("cards");
 const statusEl = document.getElementById("status");
 
@@ -7,6 +8,7 @@ const REGION_VIEW = {
   서울: { center: [37.5665, 126.978], zoom: 11 },
   부산: { center: [35.1796, 129.0756], zoom: 11 },
   강릉: { center: [37.7519, 128.8761], zoom: 10 },
+  대구: { center: [35.8714, 128.6014], zoom: 11 },
   제주: { center: [33.4996, 126.5312], zoom: 9 },
 };
 const KOREA_VIEW = { center: [36.3, 127.8], zoom: 7 };
@@ -15,6 +17,7 @@ let data = { regions: [], places: [] };
 let map = null;
 let markerLayer = null;
 let currentRegion = null;
+let indoorOnly = false;
 // 현재 지역의 장소 id -> { card, marker }
 let entries = new Map();
 let activeId = null;
@@ -57,9 +60,20 @@ function makeCard(place, id) {
   const card = document.createElement("article");
   card.className = "card";
 
+  const badges = document.createElement("div");
+  badges.className = "badges";
+
   const kind = document.createElement("span");
   kind.className = "kind";
   kind.textContent = place.kind;
+  badges.append(kind);
+
+  if (place.indoor === true) {
+    const indoorBadge = document.createElement("span");
+    indoorBadge.className = "indoor-badge";
+    indoorBadge.textContent = "실내";
+    badges.append(indoorBadge);
+  }
 
   const title = document.createElement("h2");
   title.textContent = place.name;
@@ -89,7 +103,7 @@ function makeCard(place, id) {
     actions.append(link);
   }
 
-  card.append(kind, title, desc, actions);
+  card.append(badges, title, desc, actions);
   return card;
 }
 
@@ -136,7 +150,8 @@ function showRegion(region) {
     btn.setAttribute("aria-pressed", String(btn.dataset.region === region));
   });
 
-  const places = data.places.filter((p) => p.region === region);
+  const regionPlaces = data.places.filter((p) => p.region === region);
+  const places = indoorOnly ? regionPlaces.filter((p) => p.indoor === true) : regionPlaces;
   entries = new Map();
   activeId = null;
   if (markerLayer) markerLayer.clearLayers();
@@ -168,9 +183,25 @@ function showRegion(region) {
     }
   }
 
-  statusEl.textContent = places.length
-    ? `${region}에서 갈 만한 곳 ${places.length}곳 · 카드를 누르거나 지도의 핀을 눌러 보세요`
-    : `${region}은(는) 아직 준비 중이에요. 곧 채워질 예정입니다!`;
+  if (places.length > 0 && indoorOnly) {
+    statusEl.textContent = `${region}의 실내 장소 ${places.length}곳 · 카드를 누르거나 지도의 핀을 눌러 보세요`;
+  } else if (places.length > 0) {
+    statusEl.textContent = `${region}에서 갈 만한 곳 ${places.length}곳 · 카드를 누르거나 지도의 핀을 눌러 보세요`;
+  } else if (indoorOnly && regionPlaces.length > 0) {
+    statusEl.textContent = `${region}에는 등록된 실내 장소가 없어요. 실내 필터를 끄면 전체 ${regionPlaces.length}곳을 볼 수 있어요!`;
+  } else {
+    statusEl.textContent = `${region}은(는) 아직 준비 중이에요. 곧 채워질 예정입니다!`;
+  }
+}
+
+function toggleIndoor() {
+  indoorOnly = !indoorOnly;
+  indoorToggleEl.setAttribute("aria-pressed", String(indoorOnly));
+  if (currentRegion) {
+    showRegion(currentRegion);
+  } else if (map) {
+    statusEl.textContent = indoorOnly ? "실내 장소만 보기가 켜졌어요. 지역을 골라 보세요!" : "지역을 골라 보세요!";
+  }
 }
 
 function renderRegions() {
@@ -188,6 +219,7 @@ function renderRegions() {
 
 async function init() {
   statusEl.textContent = "불러오는 중...";
+  if (indoorToggleEl) indoorToggleEl.addEventListener("click", toggleIndoor);
   initMap();
   try {
     const res = await fetch("data/places.json");
