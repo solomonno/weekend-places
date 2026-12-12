@@ -65,3 +65,5 @@ python3 -m http.server 8000 --bind 127.0.0.1
 └── data/
     └── places.json  # 지역·장소 데이터
 ```
+
+> 모든 PR은 `validate` 자동 검사를 통과해야 `main`에 합칠 수 있습니다.
