@@ -2,7 +2,9 @@
 
 > 지역을 고르면 갈 만한 곳을 카드와 지도로 보여 주는 가벼운 주말 여행 웹 앱
 
-지역을 고르면 갈 만한 곳을 카드로 보여 주는 웹 앱입니다. 서버·DB 없이 HTML·CSS·JavaScript만 사용합니다.
+서버·DB 없이 HTML·CSS·JavaScript만 사용합니다. 휴대폰에서도 볼 수 있습니다.
+
+**바로 보기: https://solomonno.github.io/weekend-places/**
 
 ## 주요 기능
 
@@ -23,7 +25,11 @@
 - 영업시간·가격처럼 자주 바뀌는 정보는 넣지 않았습니다.
 - 서울·부산·강릉 각 5곳, 제주는 수아님이 정리 예정이라 비어 있습니다.
 
-## 실행 방법
+## 공개 (GitHub Pages)
+
+`main` 브랜치의 루트(`/`)를 GitHub Pages로 공개합니다. `main`에 푸시하면 1~2분 안에 자동으로 반영됩니다. 모든 경로가 상대 경로라서 `/weekend-places/` 하위 주소에서도 그대로 동작합니다.
+
+## 실행 방법 (내 컴퓨터에서)
 
 브라우저 보안 정책상 `index.html`을 더블클릭(`file://`)하면 JSON을 읽지 못합니다. 이 폴더에서 간단한 정적 서버를 띄워 주세요.
 
@@ -37,6 +43,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ```text
 3주차_github/
+├── .nojekyll        # GitHub Pages의 Jekyll 변환을 끔
 ├── README.md        # 프로젝트 설명
 ├── index.html       # 화면 뼈대
 ├── style.css        # 스타일(파란색 테마)
