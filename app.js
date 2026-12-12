@@ -2,7 +2,22 @@ const regionsEl = document.getElementById("regions");
 const cardsEl = document.getElementById("cards");
 const statusEl = document.getElementById("status");
 
+// 장소가 아직 없는 지역도 지도가 해당 지역을 보여 주도록 하는 기본 위치
+const REGION_VIEW = {
+  서울: { center: [37.5665, 126.978], zoom: 11 },
+  부산: { center: [35.1796, 129.0756], zoom: 11 },
+  강릉: { center: [37.7519, 128.8761], zoom: 10 },
+  제주: { center: [33.4996, 126.5312], zoom: 9 },
+};
+const KOREA_VIEW = { center: [36.3, 127.8], zoom: 7 };
+
 let data = { regions: [], places: [] };
+let map = null;
+let markerLayer = null;
+let currentRegion = null;
+// 현재 지역의 장소 id -> { card, marker }
+let entries = new Map();
+let activeId = null;
 
 function isSafeUrl(url) {
   try {
@@ -13,7 +28,32 @@ function isSafeUrl(url) {
   }
 }
 
-function makeCard(place) {
+function hasValidCoords(p) {
+  return (
+    Number.isFinite(p.lat) && Number.isFinite(p.lng) &&
+    p.lat >= -90 && p.lat <= 90 && p.lng >= -180 && p.lng <= 180
+  );
+}
+
+function setActive(id, { scrollCard = false, openPopup = false } = {}) {
+  entries.forEach((entry, key) => {
+    const on = key === id;
+    entry.card.classList.toggle("active", on);
+    const el = entry.marker ? entry.marker.getElement() : null;
+    const pin = el ? el.querySelector(".pin") : null;
+    if (pin) pin.classList.toggle("active", on);
+  });
+  activeId = id;
+  const entry = entries.get(id);
+  if (!entry) return;
+  if (scrollCard) entry.card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  if (entry.marker && map) {
+    map.flyTo(entry.marker.getLatLng(), Math.max(map.getZoom(), 14), { duration: 0.6 });
+    if (openPopup) entry.marker.openPopup();
+  }
+}
+
+function makeCard(place, id) {
   const card = document.createElement("article");
   card.className = "card";
 
@@ -28,7 +68,17 @@ function makeCard(place) {
   desc.className = "desc";
   desc.textContent = place.desc;
 
-  card.append(kind, title, desc);
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+
+  if (hasValidCoords(place)) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "card-btn";
+    btn.textContent = "지도에서 보기";
+    btn.addEventListener("click", () => setActive(id, { openPopup: true }));
+    actions.append(btn);
+  }
 
   if (isSafeUrl(place.source)) {
     const link = document.createElement("a");
@@ -36,20 +86,90 @@ function makeCard(place) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "자세히 보기 →";
-    card.append(link);
+    actions.append(link);
   }
+
+  card.append(kind, title, desc, actions);
   return card;
 }
 
+function makeMarker(place, id) {
+  const icon = L.divIcon({
+    className: "",
+    html: '<div class="pin"></div>',
+    iconSize: [26, 26],
+    iconAnchor: [13, 26],
+    popupAnchor: [0, -26],
+  });
+  const marker = L.marker([place.lat, place.lng], { icon, title: place.name });
+
+  // 팝업은 DOM 노드로 만들어 textContent로만 값을 넣음 (HTML 문자열 사용 안 함)
+  const box = document.createElement("div");
+  const name = document.createElement("div");
+  name.className = "popup-title";
+  name.textContent = place.name;
+  const kind = document.createElement("div");
+  kind.textContent = place.kind;
+  box.append(name, kind);
+  marker.bindPopup(box);
+
+  marker.on("click", () => setActive(id, { scrollCard: true }));
+  return marker;
+}
+
+function initMap() {
+  if (typeof L === "undefined") {
+    statusEl.textContent = "지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요. (카드는 그대로 볼 수 있어요)";
+    return;
+  }
+  map = L.map("map", { scrollWheelZoom: false }).setView(KOREA_VIEW.center, KOREA_VIEW.zoom);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+  markerLayer = L.layerGroup().addTo(map);
+}
+
 function showRegion(region) {
+  currentRegion = region;
   document.querySelectorAll(".region-btn").forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.region === region));
   });
 
   const places = data.places.filter((p) => p.region === region);
-  cardsEl.replaceChildren(...places.map(makeCard));
+  entries = new Map();
+  activeId = null;
+  if (markerLayer) markerLayer.clearLayers();
+
+  const cards = [];
+  const points = [];
+  places.forEach((place, i) => {
+    const id = `${region}-${i}`;
+    const card = makeCard(place, id);
+    let marker = null;
+    if (map && hasValidCoords(place)) {
+      marker = makeMarker(place, id);
+      marker.addTo(markerLayer);
+      points.push([place.lat, place.lng]);
+    }
+    entries.set(id, { card, marker });
+    cards.push(card);
+  });
+  cardsEl.replaceChildren(...cards);
+
+  if (map) {
+    if (points.length > 1) {
+      map.fitBounds(points, { padding: [40, 40], maxZoom: 13 });
+    } else if (points.length === 1) {
+      map.setView(points[0], 13);
+    } else {
+      const view = REGION_VIEW[region] || KOREA_VIEW;
+      map.setView(view.center, view.zoom);
+    }
+  }
+
   statusEl.textContent = places.length
-    ? `${region}에서 갈 만한 곳 ${places.length}곳`
+    ? `${region}에서 갈 만한 곳 ${places.length}곳 · 카드를 누르거나 지도의 핀을 눌러 보세요`
     : `${region}은(는) 아직 준비 중이에요. 곧 채워질 예정입니다!`;
 }
 
@@ -68,12 +188,13 @@ function renderRegions() {
 
 async function init() {
   statusEl.textContent = "불러오는 중...";
+  initMap();
   try {
     const res = await fetch("data/places.json");
     if (!res.ok) throw new Error(res.status);
     data = await res.json();
     renderRegions();
-    statusEl.textContent = "지역을 골라 보세요!";
+    if (map) statusEl.textContent = "지역을 골라 보세요!";
   } catch {
     statusEl.textContent = "데이터를 불러오지 못했어요. 로컬 웹 서버로 열어 주세요.";
   }

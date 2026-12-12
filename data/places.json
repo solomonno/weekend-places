@@ -11,105 +11,135 @@
       "name": "경복궁",
       "desc": "조선 왕조의 법궁이자 서울을 대표하는 궁궐",
       "kind": "궁궐",
-      "source": "https://royal.khs.go.kr"
+      "source": "https://royal.khs.go.kr",
+      "lat": 37.578611,
+      "lng": 126.977222
     },
     {
       "region": "서울",
       "name": "창덕궁",
       "desc": "자연과 조화를 이룬 유네스코 세계유산 궁궐",
       "kind": "궁궐",
-      "source": "https://royal.khs.go.kr"
+      "source": "https://royal.khs.go.kr",
+      "lat": 37.579444,
+      "lng": 126.991667
     },
     {
       "region": "서울",
       "name": "국립중앙박물관",
       "desc": "선사시대부터 근대까지 한국 역사를 담은 박물관",
       "kind": "박물관",
-      "source": "https://www.museum.go.kr"
+      "source": "https://www.museum.go.kr",
+      "lat": 37.52393,
+      "lng": 126.980493
     },
     {
       "region": "서울",
       "name": "남산",
       "desc": "서울 중심에서 도심 전경을 내려다보는 산",
       "kind": "산",
-      "source": "https://parks.seoul.go.kr"
+      "source": "https://parks.seoul.go.kr",
+      "lat": 37.551216,
+      "lng": 126.988276
     },
     {
       "region": "서울",
       "name": "북한산",
       "desc": "수려한 암봉과 등산로가 어우러진 도심 속 명산",
       "kind": "산",
-      "source": "https://www.knps.or.kr"
+      "source": "https://www.knps.or.kr",
+      "lat": 37.6589,
+      "lng": 126.9781
     },
     {
       "region": "부산",
       "name": "해운대해수욕장",
       "desc": "넓은 백사장과 도심 스카이라인이 어우러진 해변",
       "kind": "바다",
-      "source": "https://www.haeundae.go.kr/tour/index.do"
+      "source": "https://www.haeundae.go.kr/tour/index.do",
+      "lat": 35.158552,
+      "lng": 129.160539
     },
     {
       "region": "부산",
       "name": "광안리해수욕장",
       "desc": "광안대교 야경과 해변 산책로로 유명한 바다",
       "kind": "바다",
-      "source": "https://www.suyeong.go.kr/tour"
+      "source": "https://www.suyeong.go.kr/tour",
+      "lat": 35.154167,
+      "lng": 129.120556
     },
     {
       "region": "부산",
       "name": "감천문화마을",
       "desc": "계단식 파스텔 지붕과 골목 예술이 어우러진 마을",
       "kind": "마을",
-      "source": "https://www.gamcheon.or.kr"
+      "source": "https://www.gamcheon.or.kr",
+      "lat": 35.0975,
+      "lng": 129.009167
     },
     {
       "region": "부산",
       "name": "태종대",
       "desc": "기암절벽과 푸른 바다가 펼쳐지는 해안 공원",
       "kind": "공원",
-      "source": "https://www.bisco.or.kr/taejongdae"
+      "source": "https://www.bisco.or.kr/taejongdae",
+      "lat": 35.05361,
+      "lng": 129.08583
     },
     {
       "region": "부산",
       "name": "국립해양박물관",
       "desc": "바다의 역사와 해양 문화를 한눈에 보는 박물관",
       "kind": "박물관",
-      "source": "https://www.visitbusan.net"
+      "source": "https://www.visitbusan.net",
+      "lat": 35.078566,
+      "lng": 129.08025
     },
     {
       "region": "강릉",
       "name": "경포대",
       "desc": "경포호와 소나무 숲 풍광을 품은 관동팔경 누각",
       "kind": "누각",
-      "source": "https://visitgangneung.net"
+      "source": "https://visitgangneung.net",
+      "lat": 37.79815,
+      "lng": 128.89132
     },
     {
       "region": "강릉",
       "name": "경포해변",
       "desc": "고운 모래와 솔숲이 이어지는 강릉 대표 해변",
       "kind": "바다",
-      "source": "https://visitgangneung.net"
+      "source": "https://visitgangneung.net",
+      "lat": 37.805278,
+      "lng": 128.908889
     },
     {
       "region": "강릉",
       "name": "오죽헌",
       "desc": "신사임당과 율곡 이이가 태어난 조선 시대 고택",
       "kind": "유적",
-      "source": "https://www.gn.go.kr"
+      "source": "https://www.gn.go.kr",
+      "lat": 37.77883,
+      "lng": 128.88081
     },
     {
       "region": "강릉",
       "name": "안목해변",
       "desc": "동해 바다를 보며 산책하기 좋은 커피거리 해변",
       "kind": "바다",
-      "source": "https://visitgangneung.net"
+      "source": "https://visitgangneung.net",
+      "lat": 37.772756,
+      "lng": 128.947906
     },
     {
       "region": "강릉",
       "name": "정동진해변",
       "desc": "바다와 가까운 기차역과 일출 풍경으로 유명한 해변",
       "kind": "바다",
-      "source": "https://visitgangneung.net"
+      "source": "https://visitgangneung.net",
+      "lat": 37.691358,
+      "lng": 129.033317
     }
   ]
 }

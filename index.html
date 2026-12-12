@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TODO(security): <meta> CSP로는 frame-ancestors를 지정할 수 없음. 배포 시 서버 헤더로 X-Frame-Options/CSP frame-ancestors 설정 필요 -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>주말 어디갈까</title>
+  <!-- Leaflet 1.9.4 (버전 고정 + SRI). 버전을 올릴 때는 integrity 해시도 함께 갱신해 주세요. -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,9 +21,15 @@
   <main>
     <nav id="regions" class="regions" aria-label="지역 선택"></nav>
     <p id="status" class="status" role="status"></p>
-    <section id="cards" class="cards" aria-live="polite"></section>
+
+    <div class="layout">
+      <section id="cards" class="cards" aria-live="polite"></section>
+      <div id="map" class="map" role="region" aria-label="장소 지도"></div>
+    </div>
   </main>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
 </body>
 </html>
