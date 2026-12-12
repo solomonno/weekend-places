@@ -2,6 +2,7 @@
 
 import json
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -9,28 +10,33 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "places.json"
 IMAGE_EXTS = {".svg", ".png", ".jpg", ".jpeg", ".webp"}
+USER_AGENT = "weekend-places-validator/1.0 (+https://github.com/solomonno/weekend-places)"
 
 
 def check_remote_image(url: str) -> str | None:
     """외부 image URL이 실제 이미지로 열리는지 확인한다."""
-    headers = {"User-Agent": "weekend-places-validator/1.0"}
+    headers = {"User-Agent": USER_AGENT}
     for method in ("HEAD", "GET"):
-        req = urllib.request.Request(url, method=method, headers=headers)
-        try:
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                status = resp.getcode()
-                ctype = (resp.headers.get("Content-Type") or "").lower()
-                if 200 <= status < 300 and ctype.startswith("image/"):
-                    return None
-                if method == "HEAD" and status == 405:
+        for attempt in range(3):
+            req = urllib.request.Request(url, method=method, headers=headers)
+            try:
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    status = resp.getcode()
+                    ctype = (resp.headers.get("Content-Type") or "").lower()
+                    if 200 <= status < 300 and ctype.startswith("image/"):
+                        return None
+                    if method == "HEAD" and status == 405:
+                        break
+                    return f"응답 상태({status}) 또는 Content-Type({ctype!r})이 이미지가 아님"
+            except urllib.error.HTTPError as e:
+                if e.code == 429 and attempt < 2:
+                    time.sleep(2 * (attempt + 1))
                     continue
-                return f"응답 상태({status}) 또는 Content-Type({ctype!r})이 이미지가 아님"
-        except urllib.error.HTTPError as e:
-            if method == "HEAD" and e.code in (403, 405):
-                continue
-            return f"HTTP 오류 {e.code}"
-        except Exception as e:
-            return f"요청 실패: {e}"
+                if method == "HEAD" and e.code in (403, 405):
+                    break
+                return f"HTTP 오류 {e.code}"
+            except Exception as e:
+                return f"요청 실패: {e}"
     return "이미지 확인 실패"
 
 

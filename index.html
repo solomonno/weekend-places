@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- TODO(security): <meta> CSP로는 frame-ancestors를 지정할 수 없음. 배포 시 서버 헤더로 X-Frame-Options/CSP frame-ancestors 설정 필요 -->
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+        content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>주말 어디갈까</title>
   <!-- Leaflet 1.9.4 (버전 고정 + SRI). 버전을 올릴 때는 integrity 해시도 함께 갱신해 주세요. -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
