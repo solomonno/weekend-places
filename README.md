@@ -21,7 +21,7 @@
 
 [data/places.json](data/places.json)에 `regions`(지역 목록)와 `places`(장소 목록)로 저장되어 있습니다.
 
-- 장소 필드: `region`, `name`, `desc`(30자 이내 한 줄), `kind`(한 단어), `source`(참고 웹 주소), `lat`·`lng`(지도 표시용 위도·경도, 대략적인 위치)
+- 장소 필드: `region`, `name`, `desc`(30자 이내 한 줄), `kind`(한 단어), `source`(참고 웹 주소), `lat`·`lng`(지도 표시용 위도·경도, 대략적인 위치), `indoor`(실내 여부 `true`/`false`), `image`(장소 이미지 주소 또는 임시 SVG 경로)
 - 영업시간·가격처럼 자주 바뀌는 정보는 넣지 않았습니다.
 - 서울·부산·강릉 각 5곳, 대구·제주 각 6곳
 
@@ -58,6 +58,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ├── index.html       # 화면 뼈대
 ├── style.css        # 스타일(파란색 테마)
 ├── app.js           # 지역 선택 및 카드 렌더링
+├── assets/
+│   └── placeholder.svg          # 이미지가 없을 때 쓰는 임시 SVG 그림
 ├── scripts/
 │   └── validate_places.py       # places.json 검증 스크립트
 └── data/
