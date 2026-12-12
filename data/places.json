@@ -195,6 +195,60 @@
       "source": "https://www.eworld.kr/",
       "lat": 35.8524,
       "lng": 128.5681
+    },
+    {
+      "region": "제주",
+      "name": "성산일출봉",
+      "desc": "바다 위로 솟은 거대한 분화구와 일출 명소",
+      "kind": "화산",
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500349",
+      "lat": 33.458056,
+      "lng": 126.9425
+    },
+    {
+      "region": "제주",
+      "name": "한라산",
+      "desc": "백록담을 품은 대한민국 최고봉 국립공원",
+      "kind": "산",
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500177",
+      "lat": 33.36167,
+      "lng": 126.52917
+    },
+    {
+      "region": "제주",
+      "name": "만장굴",
+      "desc": "웅장한 용암 지형을 볼 수 있는 세계자연유산",
+      "kind": "동굴",
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500305",
+      "lat": 33.5287,
+      "lng": 126.7719
+    },
+    {
+      "region": "제주",
+      "name": "우도",
+      "desc": "에메랄드빛 바다와 돌담길이 어우러진 섬",
+      "kind": "섬",
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500473",
+      "lat": 33.5042,
+      "lng": 126.9536
+    },
+    {
+      "region": "제주",
+      "name": "협재해수욕장",
+      "desc": "하얀 모래와 비양도가 어우러진 서쪽 해변",
+      "kind": "바다",
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500199",
+      "lat": 33.3941,
+      "lng": 126.2396
+    },
+    {
+      "region": "제주",
+      "name": "섭지코지",
+      "desc": "푸른 바다와 기암괴석이 펼쳐지는 동쪽 해안",
+      "kind": "해안",
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500477",
+      "lat": 33.4243,
+      "lng": 126.9295
     }
   ]
 }
